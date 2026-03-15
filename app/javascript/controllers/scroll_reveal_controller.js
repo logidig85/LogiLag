@@ -14,7 +14,8 @@ export default class extends Controller {
       { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
     )
 
-    this.element.querySelectorAll(".scroll-reveal").forEach((el) => {
+    const selectors = ".scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale"
+    this.element.querySelectorAll(selectors).forEach((el) => {
       this.observer.observe(el)
     })
   }
