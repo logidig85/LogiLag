@@ -1,0 +1,72 @@
+<%# Hero %>
+<section class="relative py-24 bg-gradient-to-br from-primary via-background to-primary grid-overlay">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <p class="text-secondary font-mono text-sm tracking-[0.2em] uppercase mb-4">Strategie</p>
+    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl text-accent mb-6">Warum dieser Ansatz?</h1>
+    <div class="w-20 h-0.5 bg-secondary mx-auto mb-8"></div>
+    <p class="text-accent/70 text-lg max-w-2xl mx-auto">
+      Die Verbindung von Logistik, SAP und KI ist heute kein Trend &mdash; sondern ein strategischer Wettbewerbsvorteil.
+    </p>
+  </div>
+</section>
+
+<%# Arguments %>
+<section class="py-24 section-dark" data-controller="scroll-reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="space-y-16">
+      <% [
+        {
+          icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
+          title: "Steigender Wettbewerbsdruck",
+          desc: "Globale Märkte, kürzere Lieferzeiten und steigende Kundenerwartungen erfordern radikal effizientere Prozesse. Unternehmen, die ihre Logistik und Materialwirtschaft nicht intelligent automatisieren, verlieren an Wettbewerbsfähigkeit.",
+          highlight: "KI-gestützte Prozesse schaffen den entscheidenden Geschwindigkeits- und Kostenvorteil."
+        },
+        {
+          icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
+          title: "Fachkräftemangel",
+          desc: "Qualifizierte Fachkräfte in Logistik, Disposition und SAP-Administration werden immer knapper. Intelligente Automatisierung entlastet Ihr Team von repetitiven Aufgaben und setzt Kapazitäten für wertschöpfende Tätigkeiten frei.",
+          highlight: "Automatisierung kompensiert fehlende Kapazitäten und steigert gleichzeitig die Prozessqualität."
+        },
+        {
+          icon: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
+          title: "Bedarf an effizienteren Prozessen",
+          desc: "Manuelle, siloartige Prozesse in Logistik und Materialwirtschaft erzeugen unnötige Kosten, Fehler und Verzögerungen. Die Integration von SAP-Daten mit KI-Algorithmen ermöglicht durchgängig optimierte Prozessketten.",
+          highlight: "Integrierte, KI-optimierte Prozesse reduzieren Durchlaufzeiten um bis zu 40%."
+        },
+        {
+          icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z",
+          title: "Notwendigkeit datenbasierter Entscheidungen",
+          desc: "Bauchgefühl und Erfahrungswerte reichen nicht mehr aus. Unternehmen brauchen datenbasierte Entscheidungen in Echtzeit &mdash; von der Bestandsplanung über die Disposition bis zur Produktionssteuerung.",
+          highlight: "Predictive Analytics verwandelt SAP-Daten in vorausschauende Handlungsempfehlungen."
+        },
+        {
+          icon: "M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z",
+          title: "Bedeutung skalierbarer Abläufe",
+          desc: "Wachstum scheitert oft an Prozessen, die nicht skalieren. KI-gestützte Automatisierung ermöglicht Wachstum ohne proportionalen Ressourcenaufbau &mdash; Ihre Prozesse wachsen intelligent mit.",
+          highlight: "Skalierbare Automatisierung wächst mit Ihrem Unternehmen, ohne Mehraufwand."
+        }
+      ].each_with_index do |argument, i| %>
+        <div class="scroll-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" data-delay="<%= i % 3 %>">
+          <div class="lg:col-span-1 flex lg:justify-center">
+            <div class="w-14 h-14 bg-secondary/10 rounded-lg flex items-center justify-center">
+              <svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= argument[:icon] %>"/>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-11">
+            <h3 class="font-display text-2xl text-accent mb-4"><%= argument[:title] %></h3>
+            <p class="text-accent/70 leading-relaxed mb-4"><%= argument[:desc] %></p>
+            <p class="text-secondary font-mono text-sm border-l-2 border-secondary pl-4"><%= argument[:highlight] %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/cta_band",
+    title: "Den strategischen Vorteil sichern",
+    subtitle: "Starten Sie jetzt mit der intelligenten Optimierung Ihrer Logistik- und SAP-Prozesse.",
+    button_text: "Erstgespräch vereinbaren",
+    button_path: contact_path %>

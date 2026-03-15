@@ -1,0 +1,48 @@
+<header class="sticky top-0 z-50 bg-primary/80 backdrop-blur-md border-b border-secondary/10 transition-all duration-300" data-controller="mobile-menu navbar-scroll">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <%# Logo %>
+      <%= link_to root_path, class: "flex items-center gap-3 group" do %>
+        <div class="w-10 h-10 bg-secondary rounded-sm flex items-center justify-center group-hover:animate-pulse-mint transition-all">
+          <span class="text-primary font-display font-bold text-lg">L</span>
+        </div>
+        <div class="hidden sm:block">
+          <span class="text-accent font-display text-lg leading-tight block">LogiLag</span>
+          <span class="text-secondary/70 text-xs tracking-widest uppercase font-mono">Beratung & Automatisierung</span>
+        </div>
+      <% end %>
+
+      <%# Desktop Navigation %>
+      <nav class="hidden lg:flex items-center gap-8">
+        <%= link_to "Startseite", root_path, class: "text-accent/80 hover:text-secondary transition-colors text-sm tracking-wide uppercase" %>
+        <%= link_to "Leistungen", services_path, class: "text-accent/80 hover:text-secondary transition-colors text-sm tracking-wide uppercase" %>
+        <%= link_to "Mehrwert", benefits_path, class: "text-accent/80 hover:text-secondary transition-colors text-sm tracking-wide uppercase" %>
+        <%= link_to "Vorgehensweise", process_steps_path, class: "text-accent/80 hover:text-secondary transition-colors text-sm tracking-wide uppercase" %>
+        <%= link_to "Über uns", about_path, class: "text-accent/80 hover:text-secondary transition-colors text-sm tracking-wide uppercase" %>
+        <%= link_to "Kontakt", contact_path, class: "btn-mint text-sm" %>
+      </nav>
+
+      <%# Mobile Toggle %>
+      <button data-action="mobile-menu#toggle" class="lg:hidden text-accent p-2" aria-label="Menü öffnen">
+        <svg data-mobile-menu-target="openIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg data-mobile-menu-target="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <%# Mobile Navigation %>
+  <div data-mobile-menu-target="menu" class="lg:hidden hidden bg-primary border-t border-secondary/20">
+    <nav class="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-4">
+      <%= link_to "Startseite", root_path, class: "text-accent/80 hover:text-secondary transition-colors text-lg", data: { action: "click->mobile-menu#close" } %>
+      <%= link_to "Leistungen", services_path, class: "text-accent/80 hover:text-secondary transition-colors text-lg", data: { action: "click->mobile-menu#close" } %>
+      <%= link_to "Mehrwert", benefits_path, class: "text-accent/80 hover:text-secondary transition-colors text-lg", data: { action: "click->mobile-menu#close" } %>
+      <%= link_to "Vorgehensweise", process_steps_path, class: "text-accent/80 hover:text-secondary transition-colors text-lg", data: { action: "click->mobile-menu#close" } %>
+      <%= link_to "Über uns", about_path, class: "text-accent/80 hover:text-secondary transition-colors text-lg", data: { action: "click->mobile-menu#close" } %>
+      <%= link_to "Kontakt", contact_path, class: "btn-mint text-center text-lg mt-2", data: { action: "click->mobile-menu#close" } %>
+    </nav>
+  </div>
+</header>

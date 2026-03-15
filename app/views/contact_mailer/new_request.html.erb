@@ -1,0 +1,16 @@
+<h2>Neue Kontaktanfrage</h2>
+
+<p><strong>Name:</strong> <%= @contact_request.name %></p>
+<p><strong>E-Mail:</strong> <%= @contact_request.email %></p>
+<p><strong>Unternehmen:</strong> <%= @contact_request.company %></p>
+<% if @contact_request.phone.present? %>
+  <p><strong>Telefon:</strong> <%= @contact_request.phone %></p>
+<% end %>
+<% if @contact_request.service.present? %>
+  <p><strong>Gewünschte Leistung:</strong> <%= @contact_request.service %></p>
+<% end %>
+
+<hr>
+
+<p><strong>Nachricht:</strong></p>
+<p><%= simple_format(@contact_request.message) %></p>

@@ -1,0 +1,228 @@
+<%# ===== HERO SECTION ===== %>
+<section class="relative min-h-screen flex items-center overflow-hidden grid-overlay noise-overlay" data-controller="typewriter parallax">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+    <div class="max-w-4xl">
+      <p class="text-secondary font-mono text-sm tracking-[0.3em] uppercase mb-6 animate-fade-in">Logistik &middot; SAP &middot; KI-Automatisierung</p>
+
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-accent mb-8 leading-tight">
+        <span data-typewriter-target="output" class="typewriter-cursor"
+              data-controller="typewriter"
+              data-typewriter-text-value="Logistik trifft KI."
+              data-typewriter-speed-value="55"></span>
+        <br>
+        <span class="text-gradient-mint">Prozesse werden intelligent.</span>
+      </h1>
+
+      <p class="text-accent/70 text-xl leading-relaxed max-w-2xl mb-12 animate-fade-up" style="animation-delay: 1.5s; opacity: 0;">
+        Wir verbinden SAP, Lagerlogistik und Materialwirtschaft mit KI-gestützter Automatisierung &mdash;
+        für messbar effizientere, transparentere und wirtschaftlichere Abläufe.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 animate-fade-up" style="animation-delay: 2s; opacity: 0;">
+        <%= link_to "Erstgespräch vereinbaren", contact_path, class: "btn-mint text-lg px-8 py-4 text-center" %>
+        <%= link_to "Leistungen entdecken", services_path, class: "btn-outline text-lg px-8 py-4 text-center" %>
+      </div>
+    </div>
+  </div>
+
+  <%# Scroll indicator %>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-fade-in" style="animation-delay: 3s; opacity: 0;">
+    <div class="w-6 h-10 border-2 border-secondary/40 rounded-full flex justify-center pt-2">
+      <div class="w-1 h-3 bg-secondary rounded-full animate-bounce"></div>
+    </div>
+  </div>
+</section>
+
+<%# ===== TRUST BAND ===== %>
+<section class="py-12 bg-background border-y border-secondary/10" data-controller="scroll-reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="trust-badge scroll-reveal text-center"
+           data-controller="counter" data-counter-target-value="15" data-counter-suffix-value="+">
+        <span class="text-warm font-mono text-3xl font-bold">
+          <span data-counter-target="number">0</span><span data-counter-target="suffix"></span>
+        </span>
+        <span class="text-accent/60 text-sm">Jahre Erfahrung</span>
+      </div>
+      <div class="trust-badge scroll-reveal text-center" data-delay="1"
+           data-controller="counter" data-counter-target-value="200" data-counter-suffix-value="+">
+        <span class="text-warm font-mono text-3xl font-bold">
+          <span data-counter-target="number">0</span><span data-counter-target="suffix"></span>
+        </span>
+        <span class="text-accent/60 text-sm">Optimierte Prozesse</span>
+      </div>
+      <div class="trust-badge scroll-reveal text-center" data-delay="2"
+           data-controller="counter" data-counter-target-value="40" data-counter-suffix-value="%">
+        <span class="text-warm font-mono text-3xl font-bold">
+          <span data-counter-target="number">0</span><span data-counter-target="suffix"></span>
+        </span>
+        <span class="text-accent/60 text-sm">Durchschn. Kostenreduktion</span>
+      </div>
+      <div class="trust-badge scroll-reveal text-center" data-delay="3"
+           data-controller="counter" data-counter-target-value="100" data-counter-suffix-value="%">
+        <span class="text-warm font-mono text-3xl font-bold">
+          <span data-counter-target="number">0</span><span data-counter-target="suffix"></span>
+        </span>
+        <span class="text-accent/60 text-sm">Praxisbezug</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# ===== LEISTUNGEN PREVIEW ===== %>
+<section class="py-24 section-primary" data-controller="scroll-reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-secondary font-mono text-sm tracking-[0.2em] uppercase mb-4">Was wir tun</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-accent mb-4">Unsere Kernleistungen</h2>
+      <div class="w-20 h-0.5 bg-secondary mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="card-precision card-hover scroll-reveal">
+        <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl text-accent mb-3">Prozessanalyse & Optimierung</h3>
+        <p class="text-accent/60 text-sm leading-relaxed">Systematische Analyse Ihrer Logistik- und Materialwirtschaftsprozesse mit konkreten Optimierungsempfehlungen.</p>
+      </div>
+
+      <div class="card-precision card-hover scroll-reveal" data-delay="1">
+        <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl text-accent mb-3">SAP & KI-Integration</h3>
+        <p class="text-accent/60 text-sm leading-relaxed">Intelligente Verbindung Ihrer SAP-Systeme mit KI-gestützter Bedarfs- und Bestandsplanung.</p>
+      </div>
+
+      <div class="card-precision card-hover scroll-reveal" data-delay="2">
+        <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl text-accent mb-3">Intelligente Automatisierung</h3>
+        <p class="text-accent/60 text-sm leading-relaxed">Automatisierung wiederkehrender Geschäftsprozesse mit messbarem wirtschaftlichen Nutzen.</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-12">
+      <%= link_to "Alle Leistungen entdecken", services_path, class: "btn-outline" %>
+    </div>
+  </div>
+</section>
+
+<%# ===== WARUM SAP + KI ===== %>
+<section class="py-24 section-dark" data-controller="scroll-reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <%# Left: Text %>
+      <div class="scroll-reveal">
+        <p class="text-secondary font-mono text-sm tracking-[0.2em] uppercase mb-4">Der Ansatz</p>
+        <h2 class="font-display text-3xl sm:text-4xl text-accent mb-6">Warum SAP, Logistik und KI zusammengehören</h2>
+        <p class="text-accent/70 leading-relaxed mb-6">
+          Klassische Logistik- und SAP-Prozesse stoßen an ihre Grenzen. Steigende Komplexität, Fachkräftemangel
+          und wachsender Wettbewerbsdruck erfordern intelligente, datenbasierte Lösungen.
+        </p>
+        <p class="text-accent/70 leading-relaxed mb-8">
+          Wir schaffen die Brücke: Aus manuellen, fehleranfälligen Abläufen werden automatisierte,
+          KI-gestützte Wertschöpfungsprozesse &mdash; wirtschaftlich sinnvoll und praxiserprobt.
+        </p>
+        <%= link_to "Mehr erfahren", why_path, class: "btn-outline text-sm" %>
+      </div>
+
+      <%# Right: Overlapping cards %>
+      <div class="relative scroll-reveal" data-delay="2">
+        <div class="card-precision mb-6 ml-0 lg:ml-8">
+          <span class="text-secondary font-mono text-xs uppercase tracking-wider">Herausforderung</span>
+          <h4 class="font-display text-lg text-accent mt-2">Fachkräftemangel & steigende Kosten</h4>
+          <p class="text-accent/60 text-sm mt-2">Manuelle Prozesse binden wertvolle Ressourcen und skalieren nicht.</p>
+        </div>
+        <div class="card-precision mb-6 ml-4 lg:ml-12">
+          <span class="text-secondary font-mono text-xs uppercase tracking-wider">Lösung</span>
+          <h4 class="font-display text-lg text-accent mt-2">KI-gestützte Automatisierung</h4>
+          <p class="text-accent/60 text-sm mt-2">Intelligente Systeme übernehmen repetitive Aufgaben und lernen kontinuierlich dazu.</p>
+        </div>
+        <div class="card-precision ml-8 lg:ml-16">
+          <span class="text-secondary font-mono text-xs uppercase tracking-wider">Ergebnis</span>
+          <h4 class="font-display text-lg text-accent mt-2">Messbare Wirtschaftlichkeit</h4>
+          <p class="text-accent/60 text-sm mt-2">Geringere Kosten, weniger Fehler, höhere Transparenz und bessere Planbarkeit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# ===== VORGEHENSWEISE PREVIEW ===== %>
+<section class="py-24 section-primary" data-controller="scroll-reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-secondary font-mono text-sm tracking-[0.2em] uppercase mb-4">Der Weg</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-accent mb-4">Von der Analyse zur Umsetzung</h2>
+      <div class="w-20 h-0.5 bg-secondary mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-6 gap-6">
+      <% [
+        { num: "01", title: "Analyse" },
+        { num: "02", title: "Bewertung" },
+        { num: "03", title: "Identifikation" },
+        { num: "04", title: "Auswahl" },
+        { num: "05", title: "Pilotprojekt" },
+        { num: "06", title: "Skalierung" }
+      ].each_with_index do |step, i| %>
+        <div class="scroll-reveal text-center" data-delay="<%= i %>">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-secondary flex items-center justify-center">
+            <span class="font-mono text-secondary text-lg font-bold"><%= step[:num] %></span>
+          </div>
+          <p class="text-accent text-sm font-semibold"><%= step[:title] %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="text-center mt-12">
+      <%= link_to "Vorgehensweise im Detail", process_steps_path, class: "btn-outline text-sm" %>
+    </div>
+  </div>
+</section>
+
+<%# ===== ZIELGRUPPEN TEASER ===== %>
+<section class="py-24 section-dark" data-controller="scroll-reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-secondary font-mono text-sm tracking-[0.2em] uppercase mb-4">Für wen</p>
+      <h2 class="font-display text-3xl sm:text-4xl text-accent mb-4">Unsere Zielgruppen</h2>
+      <div class="w-20 h-0.5 bg-secondary mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <% [
+        { icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4", title: "Mittelstand" },
+        { icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z", title: "Produktion" },
+        { icon: "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4", title: "Großhandel" },
+        { icon: "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z", title: "E-Commerce" },
+        { icon: "M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4", title: "Logistik" }
+      ].each_with_index do |audience, i| %>
+        <div class="scroll-reveal text-center p-6 bg-background-light border border-secondary/10 hover:border-secondary/30 transition-all" data-delay="<%= i %>">
+          <div class="w-12 h-12 mx-auto mb-4 bg-secondary/10 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= audience[:icon] %>"/>
+            </svg>
+          </div>
+          <p class="text-accent text-sm font-semibold"><%= audience[:title] %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# ===== CTA SECTION ===== %>
+<%= render "shared/cta_band",
+    title: "Bereit für intelligentere Prozesse?",
+    subtitle: "Lassen Sie uns gemeinsam analysieren, wo KI und Automatisierung Ihren größten Hebel bieten.",
+    button_text: "Erstgespräch vereinbaren",
+    button_path: contact_path %>

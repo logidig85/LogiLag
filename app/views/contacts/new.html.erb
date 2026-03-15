@@ -1,0 +1,139 @@
+<%# Hero %>
+<section class="relative py-24 bg-gradient-to-br from-primary via-background to-primary grid-overlay">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <p class="text-secondary font-mono text-sm tracking-[0.2em] uppercase mb-4">Kontakt</p>
+    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl text-accent mb-6">Lassen Sie uns sprechen</h1>
+    <div class="w-20 h-0.5 bg-secondary mx-auto mb-8"></div>
+    <p class="text-accent/70 text-lg max-w-2xl mx-auto">
+      Kostenloses Erstgespräch &mdash; unverbindlich und persönlich. Wir analysieren gemeinsam Ihre Potenziale.
+    </p>
+  </div>
+</section>
+
+<%# Contact Form + Info %>
+<section class="py-24 section-dark" data-controller="scroll-reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <%# Form %>
+      <div class="scroll-reveal" id="contact_form_wrapper">
+        <h2 class="font-display text-2xl text-accent mb-8">Anfrage senden</h2>
+
+        <% if flash[:notice] %>
+          <div class="bg-success/10 border border-success/20 text-success p-4 rounded-sm mb-6">
+            <%= flash[:notice] %>
+          </div>
+        <% end %>
+
+        <%= form_with model: @contact_request, url: contact_submit_path, class: "space-y-6" do |f| %>
+          <% if @contact_request.errors.any? %>
+            <div class="bg-danger/10 border border-danger/20 p-4 rounded-sm mb-4">
+              <p class="text-danger font-semibold mb-2">Bitte korrigieren Sie folgende Fehler:</p>
+              <ul class="text-danger/80 text-sm list-disc list-inside">
+                <% @contact_request.errors.full_messages.each do |msg| %>
+                  <li><%= msg %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <%= f.label :name, "Name *", class: "block text-accent/70 text-sm mb-2" %>
+              <%= f.text_field :name, class: "input-mint", placeholder: "Ihr vollständiger Name" %>
+            </div>
+            <div>
+              <%= f.label :email, "E-Mail *", class: "block text-accent/70 text-sm mb-2" %>
+              <%= f.email_field :email, class: "input-mint", placeholder: "ihre@email.de" %>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <%= f.label :company, "Unternehmen *", class: "block text-accent/70 text-sm mb-2" %>
+              <%= f.text_field :company, class: "input-mint", placeholder: "Firmenname" %>
+            </div>
+            <div>
+              <%= f.label :phone, "Telefon", class: "block text-accent/70 text-sm mb-2" %>
+              <%= f.telephone_field :phone, class: "input-mint", placeholder: "+49 ..." %>
+            </div>
+          </div>
+
+          <div>
+            <%= f.label :service, "Gewünschte Leistung", class: "block text-accent/70 text-sm mb-2" %>
+            <%= f.select :service, options_for_select([
+              ["Bitte wählen...", ""],
+              ["Prozessanalyse", "prozessanalyse"],
+              ["SAP-Prozessoptimierung", "sap"],
+              ["KI-gestützte Bestandsplanung", "ki_bestandsplanung"],
+              ["Prozessautomatisierung", "automatisierung"],
+              ["Lager- & Beschaffungsoptimierung", "lager"],
+              ["KI-Anwendungsfall-Identifikation", "ki_usecase"],
+              ["Pilotierung & Skalierung", "pilotierung"],
+              ["Sonstiges", "sonstiges"]
+            ], @contact_request.service), {}, class: "input-mint" %>
+          </div>
+
+          <div>
+            <%= f.label :message, "Ihre Nachricht *", class: "block text-accent/70 text-sm mb-2" %>
+            <%= f.text_area :message, class: "input-mint min-h-[150px]", placeholder: "Beschreiben Sie Ihre aktuelle Situation oder Ihr Anliegen..." %>
+          </div>
+
+          <div>
+            <%= f.submit "Anfrage senden", class: "btn-mint cursor-pointer text-lg px-10 py-4 w-full sm:w-auto" %>
+          </div>
+        <% end %>
+      </div>
+
+      <%# Contact Info %>
+      <div class="scroll-reveal" data-delay="1">
+        <h2 class="font-display text-2xl text-accent mb-8">So erreichen Sie uns</h2>
+
+        <div class="space-y-8 mb-12">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center shrink-0 mt-1">
+              <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-accent font-semibold">E-Mail</h3>
+              <a href="mailto:info@logilag.de" class="text-secondary font-mono text-sm hover:underline">info@logilag.de</a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center shrink-0 mt-1">
+              <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-accent font-semibold">Telefon</h3>
+              <a href="tel:+4912345678" class="text-secondary font-mono text-sm hover:underline">+49 123 456 78</a>
+            </div>
+          </div>
+        </div>
+
+        <%# What to expect %>
+        <div class="card-precision">
+          <h3 class="font-display text-lg text-accent mb-4">Was Sie erwartet</h3>
+          <ul class="space-y-3">
+            <% [
+              "Kostenlose Erstanalyse Ihrer Prozesse",
+              "Identifikation konkreter Optimierungspotenziale",
+              "Unverbindliches Angebot mit ROI-Prognose",
+              "Persönliche Beratung auf Augenhöhe"
+            ].each do |item| %>
+              <li class="flex items-center gap-3 text-accent/70 text-sm">
+                <svg class="w-5 h-5 text-secondary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <%= item %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

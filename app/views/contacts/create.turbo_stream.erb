@@ -1,0 +1,12 @@
+<%= turbo_stream.replace "contact_form_wrapper" do %>
+  <div id="contact_form_wrapper" class="bg-success/10 border border-success/20 rounded-sm p-12 text-center">
+    <div class="w-16 h-16 bg-success/20 rounded-full flex items-center justify-center mx-auto mb-6">
+      <svg class="w-8 h-8 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+      </svg>
+    </div>
+    <h3 class="font-display text-2xl text-accent mb-4">Vielen Dank für Ihre Anfrage!</h3>
+    <p class="text-accent/70 mb-2">Wir haben Ihre Nachricht erhalten und melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+    <p class="text-accent/50 text-sm">Bei dringenden Anliegen erreichen Sie uns unter <a href="mailto:info@logilag.de" class="text-secondary font-mono">info@logilag.de</a>.</p>
+  </div>
+<% end %>

@@ -1,0 +1,8 @@
+<%# Reusable CTA band — pass locals: title, subtitle, button_text, button_path %>
+<section class="py-20 bg-gradient-to-r from-primary via-background to-primary border-y border-secondary/10">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="font-display text-3xl sm:text-4xl text-accent mb-4"><%= title %></h2>
+    <p class="text-accent/70 text-lg mb-8 max-w-2xl mx-auto"><%= subtitle %></p>
+    <%= link_to button_text, button_path, class: "btn-mint text-lg px-8 py-4" %>
+  </div>
+</section>

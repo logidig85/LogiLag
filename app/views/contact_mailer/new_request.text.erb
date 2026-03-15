@@ -1,0 +1,12 @@
+Neue Kontaktanfrage
+==================
+
+Name: <%= @contact_request.name %>
+E-Mail: <%= @contact_request.email %>
+Unternehmen: <%= @contact_request.company %>
+<% if @contact_request.phone.present? %>Telefon: <%= @contact_request.phone %><% end %>
+<% if @contact_request.service.present? %>Gewünschte Leistung: <%= @contact_request.service %><% end %>
+
+Nachricht:
+----------
+<%= @contact_request.message %>

@@ -1,0 +1,70 @@
+<%# Hero %>
+<section class="relative py-24 bg-gradient-to-br from-primary via-background to-primary grid-overlay">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <p class="text-secondary font-mono text-sm tracking-[0.2em] uppercase mb-4">Vorgehensweise</p>
+    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl text-accent mb-6">Unser bewährter Weg</h1>
+    <div class="w-20 h-0.5 bg-secondary mx-auto mb-8"></div>
+    <p class="text-accent/70 text-lg max-w-2xl mx-auto">
+      Von der Analyse bis zur produktiven Skalierung &mdash; ein klarer, strukturierter Prozess mit messbaren Meilensteinen.
+    </p>
+  </div>
+</section>
+
+<%# Timeline %>
+<section class="py-24 section-dark" data-controller="scroll-reveal">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="space-y-12">
+      <% [
+        {
+          num: "01",
+          title: "Analyse der aktuellen Prozesse",
+          desc: "Wir analysieren Ihre bestehenden Logistik-, Lager- und Materialwirtschaftsprozesse im Detail. Dabei identifizieren wir Schwachstellen, Engpässe und Optimierungspotenziale.",
+          detail: "Ergebnis: Prozesslandkarte mit konkreten Handlungsempfehlungen"
+        },
+        {
+          num: "02",
+          title: "Bewertung der Daten- und SAP-Basis",
+          desc: "Wir prüfen Ihre Datenqualität, SAP-Konfiguration und bestehende Systemlandschaft. Denn gute KI-Lösungen brauchen eine solide Datenbasis.",
+          detail: "Ergebnis: Datenreifegradanalyse und Systemarchitektur-Bewertung"
+        },
+        {
+          num: "03",
+          title: "Identifikation konkreter Optimierungspotenziale",
+          desc: "Auf Basis der Analyse identifizieren wir die Use Cases mit dem größten wirtschaftlichen Hebel. Wir priorisieren nach ROI, Machbarkeit und strategischer Bedeutung.",
+          detail: "Ergebnis: Priorisierte Liste der Top-Optimierungspotenziale"
+        },
+        {
+          num: "04",
+          title: "Auswahl sinnvoller KI- und Automatisierungsansätze",
+          desc: "Für jeden identifizierten Use Case wählen wir den passenden technologischen Ansatz &mdash; von regelbasierter Automatisierung bis hin zu Machine-Learning-Modellen.",
+          detail: "Ergebnis: Technologische Roadmap mit Kosten-Nutzen-Analyse"
+        },
+        {
+          num: "05",
+          title: "Pilotprojekt",
+          desc: "Wir setzen den vielversprechendsten Use Case als Pilotprojekt um. Schnell, fokussiert und mit klaren KPIs zur Erfolgsmessung.",
+          detail: "Ergebnis: Funktionierender Prototyp mit messbaren Ergebnissen"
+        },
+        {
+          num: "06",
+          title: "Messbare Umsetzung und Skalierung",
+          desc: "Nach erfolgreichem Pilot skalieren wir die Lösung schrittweise auf weitere Prozesse und Bereiche. Begleitet von Change Management und Schulungen.",
+          detail: "Ergebnis: Produktive, skalierte Lösung mit nachweisbarem ROI"
+        }
+      ].each_with_index do |step, i| %>
+        <div class="process-step scroll-reveal" data-delay="<%= i % 3 %>">
+          <div class="process-step-dot"><%= step[:num] %></div>
+          <h3 class="font-display text-xl text-accent mb-3"><%= step[:title] %></h3>
+          <p class="text-accent/70 text-sm leading-relaxed mb-3"><%= step[:desc] %></p>
+          <p class="text-secondary font-mono text-xs"><%= step[:detail] %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/cta_band",
+    title: "Bereit für den ersten Schritt?",
+    subtitle: "Die Analyse Ihrer Prozesse ist der Ausgangspunkt für messbare Verbesserungen.",
+    button_text: "Prozesse jetzt analysieren",
+    button_path: contact_path %>
